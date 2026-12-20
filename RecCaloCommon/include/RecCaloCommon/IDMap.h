@@ -241,7 +241,7 @@ public:
    *                by the IDMapN derived classes.
    */
   template <std::invocable<size_t> VALFUNC>
-    requires std::convertible_to<std::result_of_t<VALFUNC(size_t)>, PAYLOAD>
+    requires std::convertible_to<std::invoke_result_t<VALFUNC, size_t>, PAYLOAD>
   IDMap(std::span<const FieldDesc_t> fields, payload_t invalid, std::span<const key_t> ids, VALFUNC valfunc,
         size_t sizeHint = 0, size_t nfields = 0);
 
@@ -363,7 +363,7 @@ public:
    *                used to reserve an appropriate size for the data vector.
    */
   template <std::invocable<size_t> VALFUNC>
-    requires std::convertible_to<std::result_of_t<VALFUNC(size_t)>, PAYLOAD>
+    requires std::convertible_to<std::invoke_result_t<VALFUNC, size_t>, PAYLOAD>
   IDMapN(std::span<const FieldDesc_t> fields, payload_t invalid, std::span<const key_t> ids, VALFUNC valfunc,
          size_t sizeHint = 0)
       : base_class(fields, invalid, ids, valfunc, sizeHint, NFIELDS) {
@@ -393,7 +393,7 @@ inline auto IDMap<PAYLOAD>::makeDesc(const T& f) -> FieldDesc_t {
  */
 template <IDMapPayload PAYLOAD>
 template <std::invocable<size_t> VALFUNC>
-  requires std::convertible_to<std::result_of_t<VALFUNC(size_t)>, PAYLOAD>
+  requires std::convertible_to<std::invoke_result_t<VALFUNC, size_t>, PAYLOAD>
 IDMap<PAYLOAD>::IDMap(std::span<const FieldDesc_t> fields, payload_t invalid, std::span<const key_t> ids,
                       VALFUNC valfunc, size_t sizeHint /*= 0*/, size_t nfields /*= 0*/)
     : m_invalid(invalid) {
